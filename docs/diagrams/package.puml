@@ -1,0 +1,26 @@
+﻿@startuml
+skinparam defaultFontName "Microsoft YaHei"
+' 学生信息管理系统 —— 包图
+skinparam packageStyle rectangle
+
+package "src" {
+  package "controllers\n表示层控制器" as controllers {
+  }
+  package "services\n业务逻辑层" as services {
+  }
+  package "models\n数据访问层" as models {
+  }
+  package "templates\n视图模板" as templates {
+  }
+  package "static\n静态资源" as static {
+  }
+  package "config\n配置" as config {
+  }
+}
+
+controllers ..> services
+controllers ..> templates
+controllers ..> static
+services ..> models
+models ..> config
+@enduml
